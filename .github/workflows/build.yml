@@ -37,7 +37,7 @@ jobs:
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - name: Extract project
-        run: unzip -q ListenLedger-source-v0.18.0.zip -d source
+        run: unzip -q ListenLedger-source-v0.18.1.zip -d source
 
       - name: Run tests and build APK
         working-directory: source/ListenLedger
