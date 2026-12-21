@@ -1,5 +1,5 @@
 
-name: ListenLedger Android Build
+name: Trackify Android Build
 
 on:
   workflow_dispatch:
@@ -36,17 +36,20 @@ jobs:
       - name: Install Android SDK
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
-      - name: Extract project
-        run: unzip -q ListenLedger-source-v0.18.1.zip -d source
+      - name: Extract Trackify source
+        run: unzip -q ListenLedger-source-v0.19.0.zip -d source
 
       - name: Run tests and build APK
         working-directory: source/ListenLedger
         run: gradle --no-daemon --stacktrace clean testDebugUnitTest assembleDebug
 
-      - name: Upload APK
+      - name: Name installer APK
+        run: cp source/ListenLedger/app/build/outputs/apk/debug/app-debug.apk Trackify-installer.apk
+
+      - name: Upload Trackify installer
         uses: actions/upload-artifact@v4
         with:
-          name: ListenLedger-debug-APK
-          path: source/ListenLedger/app/build/outputs/apk/debug/app-debug.apk
+          name: Trackify-installer
+          path: Trackify-installer.apk
           if-no-files-found: error
           retention-days: 14
