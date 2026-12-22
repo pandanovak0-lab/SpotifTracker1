@@ -36,7 +36,7 @@ jobs:
         run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
 
       - name: Extract Trackify source
-        run: unzip -q ListenLedger-source-v0.20.0.zip -d source
+        run: unzip -q ListenLedger-source-v0.20.2.zip -d source
 
       - name: Run tests and build APK
         working-directory: source/ListenLedger
